@@ -37,6 +37,7 @@ Follow this exact structure:
 }"""
 
 def ask_model(system_prompt :str, prompt:str) -> str:
+    # Output: model response text, or "" with an error message on failure.
     headers = {"Authorization" : f"Bearer {API_KEY}" , "Content-Type" : "application/json"}
     payload = {"model" : MODEL , "messages":[{"role":"system","content" : system_prompt},{"role":"user","content" : prompt}]}
     timeout = 30
@@ -67,6 +68,7 @@ def ask_model(system_prompt :str, prompt:str) -> str:
         return ""
 
 def parse_creator_filters(prompt: str) -> CreatorSearchFilters:
+    # Output: validated CreatorSearchFilters, or an empty/invalid JSON error.
     result = ask_model(sys_prompt,prompt)
     result_dict = json.loads(result)
     return CreatorSearchFilters.model_validate(result_dict)

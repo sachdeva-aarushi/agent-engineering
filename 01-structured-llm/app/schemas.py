@@ -1,6 +1,7 @@
 from pydantic import BaseModel , Field , model_validator
 from typing import Optional as optional
 class CreatorSearchFilters(BaseModel):
+    # Output: CreatorSearchFilters instance, or ValidationError for invalid values.
     platforms : list[str] = Field(default_factory = list)
     niche : str = ""
     location : optional[str] = None

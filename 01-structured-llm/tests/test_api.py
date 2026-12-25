@@ -26,6 +26,7 @@ Follow this exact structure:
     "excluded_keywords": []
 }"""
 def test_ask_model():
+    # Output: model response text printed by pytest; test passes if it is a non-empty string.
     result = ask_model(sys_prompt,"Find Indian skincare creators on YouTube with 100k–500k followers. Exclude motivational creators.")
     assert isinstance(result, str)
     assert len(result) > 0
